@@ -19,7 +19,7 @@ class User implements GracePeriodUserInterface
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne]
+    #[ORM\ManyToOne(targetEntity: self::class)]
     public ?self $referredBy = null;
 
     public function __construct(
